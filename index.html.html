@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentales de Historia | Archivo y Divulgación Histórica</title>
+  <meta name="description" content="Proyecto independiente de divulgación y micro-documentales históricos creado por Mario Cuba Villarroel y Daniel Cuba Villarroel." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Editorial Serif) & Inter (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            charcoal: '#121216',
+            slatearch: '#1A1A20',
+            parchment: '#F3EFE6',
+            mutedbone: '#B5AFA4',
+            amberarch: '#C99A45',
+            amberlight: '#E3BC73',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0A0A0C;
+      color: #F3EFE6;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Textura sutil de grano cinematográfico */
+    .film-grain {
+      background-image: radial-gradient(rgba(201, 154, 69, 0.08) 1px, transparent 0);
+      background-size: 28px 28px;
+    }
+
+    /* Líneas editoriales doradas */
+    .hairline-gold {
+      border-color: rgba(201, 154, 69, 0.25);
+    }
+
+    /* Animación suave para el modal */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-animate {
+      animation: modalFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Ocultar scrollbar horizontal en filtros móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amberarch/30 selection:text-parchment overflow-x-hidden">
+
+  <!-- Barra de navegación superior fija -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-obsidian/85 backdrop-blur-md border-b hairline-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logo / Nombre del canal -->
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-amberarch/60 bg-charcoal flex items-center justify-center group-hover:border-amberlight transition-colors">
+          <!-- Icono SVG minimalista de rollo/archivo -->
+          <svg class="w-5 h-5 text-amberarch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+            <path d="M9 8h6"></path>
+            <path d="M9 12h4"></path>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif text-lg sm:text-xl font-semibold tracking-wide text-parchment block">
+            Documentales de Historia
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-amberarch block">
+            Archivo Audiovisual
+          </span>
+        </div>
+      </a>
+
+      <!-- Enlaces de escritorio -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mutedbone">
+        <a href="#inicio" class="hover:text-parchment transition-colors">Inicio</a>
+        <a href="#episodios" class="hover:text-parchment transition-colors">Episodios</a>
+        <a href="#series" class="hover:text-parchment transition-colors">Series</a>
+        <a href="#nosotros" class="hover:text-parchment transition-colors">Sobre Nosotros</a>
+      </nav>
+
+      <!-- Botón CTA y Menú móvil -->
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.youtube.com/@documentalesdehistoria"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amberarch text-obsidian font-semibold text-xs uppercase tracking-wider hover:bg-amberlight transition-colors shadow-lg shadow-amberarch/10"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.24 3.6-6.24 3.6Z"/>
+          </svg>
+          Suscribirse
+        </a>
+
+        <!-- Botón menú móvil -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Abrir menú de navegación"
+          class="md:hidden p-2 rounded-lg border border-amberarch/30 text-parchment hover:bg-slatearch transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel de menú móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b hairline-gold px-6 py-5 space-y-4">
+      <a href="#inicio" class="mobile-link block text-parchment hover:text-amberarch py-1">Inicio</a>
+      <a href="#episodios" class="mobile-link block text-parchment hover:text-amberarch py-1">Episodios</a>
+      <a href="#series" class="mobile-link block text-parchment hover:text-amberarch py-1">Series</a>
+      <a href="#nosotros" class="mobile-link block text-parchment hover:text-amberarch py-1">Sobre Nosotros</a>
+      <a
+        href="https://www.youtube.com/@documentalesdehistoria"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex w-full justify-center items-center gap-2 px-5 py-3 rounded-full bg-amberarch text-obsidian font-semibold text-xs uppercase tracking-wider mt-2"
+      >
+        Suscribirse en YouTube
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección Hero -->
+    <section id="inicio" class="relative min-h-[92vh] flex items-center pt-28 pb-20 overflow-hidden film-grain">
+      <!-- Resplandor cinematográfico de fondo -->
+      <div class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full bg-amberarch/10 blur-[120px]"></div>
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-obsidian to-transparent"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-8 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-amberarch/35 bg-charcoal/80 text-amberlight text-xs uppercase tracking-[0.2em]">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberarch animate-pulse"></span>
+            Archivo independiente de divulgación histórica
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight text-parchment">
+            El pasado contado con <span class="italic font-normal text-amberlight">rigor</span> y mirada cinematográfica.
+          </h1>
+
+          <p class="text-base sm:text-lg text-mutedbone max-w-2xl leading-relaxed font-light">
+            Micro-documentales históricos creados por <strong class="text-parchment font-medium">Mario Cuba Villarroel</strong> y su hermano <strong class="text-parchment font-medium">Daniel Cuba Villarroel</strong>. Investigamos fuentes primarias, archivos y testimonios para relatar los hechos que moldearon a Bolivia y al mundo.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-3">
+            <a
+              href="#episodios"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-amberarch text-obsidian font-semibold text-sm hover:bg-amberlight transition-all shadow-lg shadow-amberarch/15"
+            >
+              Explorar Documentales
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </a>
+            <a
+              href="https://www.youtube.com/@documentalesdehistoria"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-amberarch/50 text-parchment font-medium text-sm hover:bg-slatearch hover:border-amberlight transition-all"
+            >
+              Ir al Canal en YouTube
+              <svg class="w-4 h-4 text-amberarch" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 3h7v7m0-7L10 14M5 5v14h14"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta editorial lateral (emblema de archivo) -->
+        <div class="lg:col-span-4">
+          <div class="relative rounded-2xl border hairline-gold bg-gradient-to-b from-charcoal to-obsidian p-7 shadow-2xl">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-amberarch mb-6 border-b hairline-gold pb-3">
+              <span>Expediente N.º 01</span>
+              <span>@documentalesdehistoria</span>
+            </div>
+            <div class="aspect-[4/3] rounded-xl bg-gradient-to-br from-[#231C12] via-[#121216] to-[#0D0D10] border border-amberarch/20 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+              <svg class="w-16 h-16 text-amberarch/80 mb-3" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2">
+                <circle cx="32" cy="32" r="24" stroke-dasharray="3 3"></circle>
+                <circle cx="32" cy="32" r="14"></circle>
+                <path d="M32 8v10M32 46v10M8 32h10M46 32h10"></path>
+              </svg>
+              <p class="font-serif italic text-parchment text-lg">“Comprender el ayer para leer el presente.”</p>
+            </div>
+            <div class="mt-6 flex items-center justify-between text-xs text-mutedbone">
+              <span>Investigación · Guion · Edición</span>
+              <span class="text-amberlight font-medium">Bolivia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Estadísticas / Hitos -->
+    <section class="border-y hairline-gold bg-charcoal/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center lg:text-left">
+          <div class="space-y-1">
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-amberlight">+1M</p>
+            <p class="text-xs sm:text-sm uppercase tracking-widest text-mutedbone">Visualizaciones acumuladas</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-amberlight">+80.000</p>
+            <p class="text-xs sm:text-sm uppercase tracking-widest text-mutedbone">Horas de reproducción</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-parchment">100%</p>
+            <p class="text-xs sm:text-sm uppercase tracking-widest text-mutedbone">Fuentes primarias y archivo</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-serif text-3xl sm:text-4xl font-bold text-parchment">2 Hermanos</p>
+            <p class="text-xs sm:text-sm uppercase tracking-widest text-mutedbone">Proyecto independiente</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Catálogo de Documentales -->
+    <section id="episodios" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3">
+          <p class="text-xs uppercase tracking-[0.22em] text-amberarch font-medium">Catálogo y Archivo</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-parchment">Episodios Destacados</h2>
+          <p class="text-sm text-mutedbone max-w-xl">
+            Nota: Estas 6 fichas son de <span class="text-amberlight font-medium">demostración / prueba</span> para ilustrar el diseño editorial. Puedes reemplazar los títulos, duraciones y sinopsis por los videos reales de tu canal.
+          </p>
+        </div>
+
+        <!-- Barra de búsqueda en tiempo real -->
+        <div class="relative w-full md:w-80">
+          <svg class="w-4 h-4 text-mutedbone absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Buscar episodio o tema..."
+            class="w-full pl-11 pr-4 py-3 rounded-full bg-charcoal border border-amberarch/30 text-sm text-parchment placeholder:text-mutedbone/60 focus:outline-none focus:border-amberlight transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Filtros interactivos por categoría -->
+      <div id="filter-buttons" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8">
+        <button data-category="Todos" class="filter-btn active px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all bg-amberarch text-obsidian">
+          Todos
+        </button>
+        <button data-category="Historia de Bolivia" class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition-all border border-amberarch/30 text-mutedbone hover:text-parchment hover:border-amberarch">
+          Historia de Bolivia
+        </button>
+        <button data-category="Historia Mundial" class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition-all border border-amberarch/30 text-mutedbone hover:text-parchment hover:border-amberarch">
+          Historia Mundial
+        </button>
+        <button data-category="Política y Sociedad" class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition-all border border-amberarch/30 text-mutedbone hover:text-parchment hover:border-amberarch">
+          Política y Sociedad
+        </button>
+        <button data-category="Micro-documentales" class="filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition-all border border-amberarch/30 text-mutedbone hover:text-parchment hover:border-amberarch">
+          Micro-documentales
+        </button>
+      </div>
+
+      <!-- Grid de tarjetas de documentales (renderizado dinámicamente por JS) -->
+      <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+      <!-- Estado vacío si no hay resultados -->
+      <div id="empty-state" class="hidden text-center py-16 border border-dashed hairline-gold rounded-2xl bg-charcoal/40 mt-4">
+        <p class="font-serif text-xl text-parchment mb-2">No se encontraron expedientes</p>
+        <p class="text-sm text-mutedbone">Prueba con otra palabra clave o selecciona la categoría «Todos».</p>
+      </div>
+    </section>
+
+    <!-- Sección de Series Temáticas -->
+    <section id="series" class="py-20 bg-charcoal/70 border-y hairline-gold">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <p class="text-xs uppercase tracking-[0.22em] text-amberarch font-medium">Líneas de Investigación</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-parchment">Colecciones y Series</h2>
+          <p class="text-sm text-mutedbone">
+            Organizamos nuestros episodios en ejes temáticos para profundizar en procesos clave con continuidad narrativa.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border hairline-gold bg-obsidian p-7 hover:border-amberarch/60 transition-colors">
+            <span class="text-xs font-mono text-amberarch">SERIE 01</span>
+            <h3 class="font-serif text-2xl text-parchment mt-2 mb-3">Crónicas Republicanas</h3>
+            <p class="text-sm text-mutedbone leading-relaxed">
+              Personajes, debates y momentos decisivos de la historia política y social de Bolivia analizados desde documentos de época.
+            </p>
+          </div>
+          <div class="rounded-2xl border hairline-gold bg-obsidian p-7 hover:border-amberarch/60 transition-colors">
+            <span class="text-xs font-mono text-amberarch">SERIE 02</span>
+            <h3 class="font-serif text-2xl text-parchment mt-2 mb-3">Puntos de Inflexión</h3>
+            <p class="text-sm text-mutedbone leading-relaxed">
+              Guerras, revoluciones y crisis globales explicadas con contexto claro, mapas conceptuales y causas estructurales.
+            </p>
+          </div>
+          <div class="rounded-2xl border hairline-gold bg-obsidian p-7 hover:border-amberarch/60 transition-colors">
+            <span class="text-xs font-mono text-amberarch">SERIE 03</span>
+            <h3 class="font-serif text-2xl text-parchment mt-2 mb-3">Archivo en Breve</h3>
+            <p class="text-sm text-mutedbone leading-relaxed">
+              Micro-documentales ágiles de pocos minutos pensados para despertar la curiosidad histórica sin sacrificar precisión.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="nosotros" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border hairline-gold bg-gradient-to-br from-slatearch to-obsidian p-8 relative">
+            <div class="text-xs uppercase tracking-[0.22em] text-amberarch mb-6">Creadores del Canal</div>
+            <div class="space-y-6">
+              <div class="border-l-2 border-amberarch pl-5">
+                <h3 class="font-serif text-2xl text-parchment">Mario Cuba Villarroel</h3>
+                <p class="text-sm text-mutedbone mt-1">Investigación histórica, guion, verificación de fuentes y dirección narrativa.</p>
+              </div>
+              <div class="border-l-2 border-amberarch/60 pl-5">
+                <h3 class="font-serif text-2xl text-parchment">Daniel Cuba Villarroel</h3>
+                <p class="text-sm text-mutedbone mt-1">Producción audiovisual, edición cinematográfica, ritmo visual y diseño sonoro.</p>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t hairline-gold text-xs text-mutedbone flex items-center justify-between">
+              <span>Proyecto Familiar Independiente</span>
+              <span class="text-amberlight">La Paz, Bolivia</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+          <p class="text-xs uppercase tracking-[0.22em] text-amberarch font-medium">Sobre Nosotros</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-parchment leading-tight">
+            Dos hermanos unidos por la curiosidad histórica y el oficio audiovisual.
+          </h2>
+          <p class="text-base text-mutedbone leading-relaxed">
+            <strong class="text-parchment font-medium">Documentales de Historia</strong> nació como un proyecto independiente entre Mario Cuba Villarroel y Daniel Cuba Villarroel con un objetivo claro: acercar la historia a nuevas audiencias combinando el rigor académico de la investigación documental con una narrativa ágil y una estética cuidada.
+          </p>
+          <p class="text-base text-mutedbone leading-relaxed">
+            Cada episodio parte de la lectura de fuentes primarias, bibliografía especializada y contraste de perspectivas para evitar simplificaciones. Creemos que conocer de dónde venimos permite entender con mayor claridad los desafíos del presente.
+          </p>
+          <div class="pt-2">
+            <a
+              href="https://www.youtube.com/@documentalesdehistoria"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 text-amberlight hover:text-parchment font-medium text-sm transition-colors group"
+            >
+              Conoce nuestro trabajo en YouTube
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Suscripción / Contacto -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-5xl mx-auto rounded-3xl border border-amberarch/40 bg-gradient-to-br from-[#1C160E] via-charcoal to-obsidian p-10 sm:p-14 text-center relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-0 film-grain opacity-60"></div>
+        <div class="relative space-y-6">
+          <p class="text-xs uppercase tracking-[0.25em] text-amberarch font-medium">Únete al archivo</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-parchment">
+            No te pierdas el próximo documental.
+          </h2>
+          <p class="text-sm sm:text-base text-mutedbone max-w-xl mx-auto">
+            Suscríbete directamente a nuestro canal de YouTube para seguir cada estreno, participar en los comentarios y proponer nuevos temas de investigación.
+          </p>
+          <div class="pt-3 flex flex-col sm:flex-row justify-center gap-4">
+            <a
+              href="https://www.youtube.com/@documentalesdehistoria"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-amberarch text-obsidian font-semibold text-sm hover:bg-amberlight transition-all shadow-xl shadow-amberarch/15"
+            >
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.24 3.6-6.24 3.6Z"/>
+              </svg>
+              Suscribirse en YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="border-t hairline-gold bg-obsidian py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-mutedbone">
+      <div class="text-center sm:text-left">
+        <p class="font-serif text-base text-parchment mb-1">Documentales de Historia</p>
+        <p>© <span id="year"></span> Mario Cuba Villarroel &amp; Daniel Cuba Villarroel. Todos los derechos reservados.</p>
+      </div>
+      <div class="flex items-center gap-6">
+        <a href="#inicio" class="hover:text-amberlight transition-colors">Inicio</a>
+        <a href="#episodios" class="hover:text-amberlight transition-colors">Episodios</a>
+        <a href="#nosotros" class="hover:text-amberlight transition-colors">Nosotros</a>
+        <a
+          href="https://www.youtube.com/@documentalesdehistoria"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-amberarch hover:text-amberlight transition-colors font-medium"
+        >
+          YouTube
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal interactivo para Ficha del Documental -->
+  <div id="episode-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-animate w-full max-w-2xl rounded-2xl border border-amberarch/40 bg-charcoal shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <!-- Cabecera visual del modal -->
+      <div id="modal-banner" class="relative h-44 sm:h-52 p-6 flex flex-col justify-between">
+        <div class="flex items-center justify-between">
+          <span id="modal-category" class="px-3 py-1 rounded-full bg-black/60 border border-amberarch/40 text-[11px] uppercase tracking-wider text-amberlight"></span>
+          <button id="close-modal-btn" type="button" aria-label="Cerrar ficha" class="w-9 h-9 rounded-full bg-black/60 border border-white/15 text-parchment flex items-center justify-center hover:bg-amberarch hover:text-obsidian transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+        <div>
+          <span class="inline-block text-[10px] uppercase tracking-[0.2em] text-amberlight/90 bg-black/50 px-2.5 py-0.5 rounded mb-2">
+            Ficha de demostración / prueba
+          </span>
+          <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-parchment leading-tight"></h3>
+        </div>
+      </div>
+
+      <!-- Cuerpo scrollable del modal -->
+      <div class="p-6 sm:p-7 space-y-5 overflow-y-auto">
+        <div class="flex flex-wrap items-center gap-4 text-xs text-mutedbone border-b hairline-gold pb-4">
+          <span id="modal-duration" class="flex items-center gap-1.5 text-parchment font-medium"></span>
+          <span id="modal-year"></span>
+          <span id="modal-episode-code" class="font-mono text-amberarch"></span>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-amberarch mb-2">Sinopsis</h4>
+          <p id="modal-synopsis" class="text-sm text-parchment/90 leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs uppercase tracking-[0.18em] text-amberarch mb-2">Fuentes y referencias base</h4>
+          <ul id="modal-sources" class="space-y-1.5 text-sm text-mutedbone list-disc list-inside"></ul>
+        </div>
+
+        <div class="pt-4 flex flex-col sm:flex-row gap-3">
+          <a
+            href="https://www.youtube.com/@documentalesdehistoria"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex flex-1 items-center justify-center gap-2 px-6 py-3 rounded-full bg-amberarch text-obsidian font-semibold text-xs uppercase tracking-wider hover:bg-amberlight transition-colors"
+          >
+            Ver en el canal de YouTube
+          </a>
+          <button
+            id="modal-secondary-close"
+            type="button"
+            class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-amberarch/40 text-parchment text-xs uppercase tracking-wider hover:bg-slatearch transition-colors"
+          >
+            Volver al catálogo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lógica JavaScript Interactiva -->
+  <script>
+    // Datos de demostración (6 documentales de ejemplo para reemplazar por los videos reales)
+    const DOCUMENTALES_DEMO = [
+      {
+        id: 1,
+        code: "EXP-001",
+        title: "La Guerra del Pacífico: Crónica de un Archivo",
+        category: "Historia de Bolivia",
+        duration: "18:42",
+        year: "Demostración · 2026",
+        gradient: "from-[#2D1E12] via-[#17120E] to-[#0D0B09]",
+        synopsis: "Una revisión documental de las causas diplomáticas, económicas y militares previas al conflicto de 1879, apoyada en correspondencia oficial, mapas de época y debates historiográficos contemporáneos.",
+        sources: [
+          "Tratados limítrofes entre Bolivia y Chile (1866 y 1874).",
+          "Compilación de correspondencia diplomática del Archivo Nacional.",
+          "Historiografía comparada del siglo XIX."
+        ]
+      },
+      {
+        id: 2,
+        code: "EXP-002",
+        title: "La Ruta del Estaño y la Revolución de 1952",
+        category: "Política y Sociedad",
+        duration: "21:15",
+        year: "Demostración · 2026",
+        gradient: "from-[#212529] via-[#15171A] to-[#0B0C0E]",
+        synopsis: "Cómo la economía minera transformó el mapa político boliviano y dio paso a uno de los procesos de reforma social más profundos de América Latina en el siglo XX.",
+        sources: [
+          "Prensa escrita y manifiestos sindicales (1946–1952).",
+          "Informes económicos de producción minera del periodo.",
+          "Estudios sobre reforma agraria y voto universal."
+        ]
+      },
+      {
+        id: 3,
+        code: "EXP-003",
+        title: "La Caída del Imperio Romano: Mitos y Realidad",
+        category: "Historia Mundial",
+        duration: "16:30",
+        year: "Demostración · 2026",
+        gradient: "from-[#2C1810] via-[#1A100C] to-[#0D0908]",
+        synopsis: "Más allá de la idea de un colapso súbito, exploramos los factores internos, fiscales, climáticos y migratorios que redefinieron el mundo mediterráneo durante siglos.",
+        sources: [
+          "Crónicas tardoantiguas de Amiano Marcelino.",
+          "Estudios arqueológicos sobre redes comerciales romanas.",
+          "Análisis contemporáneos de crisis institucional."
+        ]
+      },
+      {
+        id: 4,
+        code: "EXP-004",
+        title: "En 5 Minutos: El Origen de los Billetes en los Andes",
+        category: "Micro-documentales",
+        duration: "05:18",
+        year: "Demostración · 2026",
+        gradient: "from-[#262011] via-[#16130C] to-[#0C0B08]",
+        synopsis: "Un recorrido ágil por la transición desde la plata de Potosí hasta la consolidación de la moneda fiduciaria en la joven república.",
+        sources: [
+          "Registros de la Casa Nacional de Moneda.",
+          "Leyes monetarias republicanas del siglo XIX."
+        ]
+      },
+      {
+        id: 5,
+        code: "EXP-005",
+        title: "La Guerra Fría en América Latina",
+        category: "Historia Mundial",
+        duration: "24:05",
+        year: "Demostración · 2026",
+        gradient: "from-[#1A202C] via-[#12161E] to-[#0A0C10]",
+        synopsis: "Cómo la disputa geopolítica entre Estados Unidos y la Unión Soviética influyó en gobiernos, movimientos sociales y doctrinas de seguridad en todo el continente.",
+        sources: [
+          "Documentos desclasificados de relaciones exteriores.",
+          "Hemeroteca internacional (1959–1989)."
+        ]
+      },
+      {
+        id: 6,
+        code: "EXP-006",
+        title: "En 6 Minutos: El Nacimiento de la Prensa Escrita",
+        category: "Micro-documentales",
+        duration: "06:04",
+        year: "Demostración · 2026",
+        gradient: "from-[#291F14] via-[#18130D] to-[#0D0A07]",
+        synopsis: "El impacto revolucionario de la imprenta y los primeros periódicos en la formación de la opinión pública y el debate ciudadano.",
+        sources: [
+          "Ejemplares facsimilares de gacetas tempranas.",
+          "Historia social de la cultura impresa."
+        ]
+      }
+    ];
+
+    // Estado de filtros
+    let activeCategory = "Todos";
+    let searchQuery = "";
+
+    // Referencias DOM
+    const catalogGrid = document.getElementById("catalog-grid");
+    const emptyState = document.getElementById("empty-state");
+    const searchInput = document.getElementById("search-input");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("episode-modal");
+    const closeModalBtn = document.getElementById("close-modal-btn");
+    const secondaryCloseBtn = document.getElementById("modal-secondary-close");
+    const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+    const mobileMenu = document.getElementById("mobile-menu");
+
+    // Año dinámico en footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Renderizado del catálogo
+    function renderCatalog() {
+      const query = searchQuery.trim().toLowerCase();
+
+      const filtered = DOCUMENTALES_DEMO.filter((doc) => {
+        const matchesCategory = activeCategory === "Todos" || doc.category === activeCategory;
+        const matchesSearch =
+          doc.title.toLowerCase().includes(query) ||
+          doc.synopsis.toLowerCase().includes(query) ||
+          doc.category.toLowerCase().includes(query);
+        return matchesCategory && matchesSearch;
+      });
+
+      catalogGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      filtered.forEach((doc) => {
+        const card = document.createElement("article");
+        card.className = "group rounded-2xl border hairline-gold bg-charcoal overflow-hidden flex flex-col hover:border-amberarch/60 transition-all duration-300 shadow-lg";
+
+        card.innerHTML = `
+          <div class="relative aspect-[16/10] bg-gradient-to-br ${doc.gradient} p-5 flex flex-col justify-between overflow-hidden">
+            <div class="absolute inset-0 film-grain opacity-40 pointer-events-none"></div>
+            <div class="relative flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-black/55 border border-amberarch/30 text-[10px] uppercase tracking-wider text-amberlight">
+                ${doc.category}
+              </span>
+              <span class="px-2 py-0.5 rounded bg-black/65 font-mono text-[11px] text-parchment">
+                ${doc.duration}
+              </span>
+            </div>
+            <div class="relative flex items-end justify-between">
+              <span class="font-mono text-[11px] text-mutedbone/90">${doc.code} · Demo</span>
+              <div class="w-10 h-10 rounded-full border border-amberarch/50 bg-black/40 flex items-center justify-center group-hover:bg-amberarch group-hover:text-obsidian text-amberlight transition-colors">
+                <svg class="w-4 h-4 ml-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-serif text-xl font-semibold text-parchment group-hover:text-amberlight transition-colors leading-snug">
+                ${doc.title}
+              </h3>
+              <p class="text-sm text-mutedbone mt-2.5 line-clamp-3 leading-relaxed">
+                ${doc.synopsis}
+              </p>
+            </div>
+
+            <div class="pt-4 border-t hairline-gold flex items-center justify-between">
+              <span class="text-[11px] text-mutedbone">${doc.year}</span>
+              <button
+                type="button"
+                data-id="${doc.id}"
+                class="open-modal-btn text-xs uppercase tracking-wider font-semibold text-amberarch hover:text-amberlight transition-colors inline-flex items-center gap-1"
+              >
+                Ver ficha
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+
+        catalogGrid.appendChild(card);
+      });
+
+      // Conectar botones "Ver ficha"
+      document.querySelectorAll(".open-modal-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const docId = Number(btn.getAttribute("data-id"));
+          const doc = DOCUMENTALES_DEMO.find((item) => item.id === docId);
+          if (doc) openModal(doc);
+        });
+      });
+    }
+
+    // Abrir modal con datos del episodio
+    function openModal(doc) {
+      document.getElementById("modal-banner").className =
+        `relative h-44 sm:h-52 p-6 flex flex-col justify-between bg-gradient-to-br ${doc.gradient}`;
+      document.getElementById("modal-category").textContent = doc.category;
+      document.getElementById("modal-title").textContent = doc.title;
+      document.getElementById("modal-duration").textContent = `Duración: ${doc.duration}`;
+      document.getElementById("modal-year").textContent = doc.year;
+      document.getElementById("modal-episode-code").textContent = doc.code;
+      document.getElementById("modal-synopsis").textContent = doc.synopsis;
+
+      const sourcesList = document.getElementById("modal-sources");
+      sourcesList.innerHTML = "";
+      doc.sources.forEach((src) => {
+        const li = document.createElement("li");
+        li.textContent = src;
+        sourcesList.appendChild(li);
+      });
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    // Cerrar modal
+    function closeModal() {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    // Eventos de filtros
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.getAttribute("data-category");
+
+        filterButtons.forEach((btn) => {
+          btn.className =
+            "filter-btn px-5 py-2 rounded-full text-xs uppercase tracking-wider font-medium whitespace-nowrap transition-all border border-amberarch/30 text-mutedbone hover:text-parchment hover:border-amberarch";
+        });
+
+        button.className =
+          "filter-btn active px-5 py-2 rounded-full text-xs uppercase tracking-wider font-semibold whitespace-nowrap transition-all bg-amberarch text-obsidian";
+
+        renderCatalog();
+      });
+    });
+
+    // Evento de búsqueda en tiempo real
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    // Eventos de cierre del modal
+    closeModalBtn.addEventListener("click", closeModal);
+    secondaryCloseBtn.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    // Menú móvil
+    mobileMenuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+    });
+    document.querySelectorAll(".mobile-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+      });
+    });
+
+    // Renderizado inicial
+    renderCatalog();
+  </script>
+</body>
+</html>
